@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Falcon Hero Slider</title>
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  background-color: #fff;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: #fff;
+}
+
+.logo {
+  width: 300px;
+  height: auto;
+}
+
+/* Hero Slider */
+.hero-slider {
+  position: relative;
+  width: 100%;
+  height: 90vh;
+  overflow: hidden;
+}
+
+.slides {
+  display: none;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.slides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Fade animation */
+.fade {
+  animation-name: fade;
+  animation-duration: 1.2s;
+}
+.trusted-brands {
+  background-color: #fff;
+  text-align: center;
+  padding: 80px 20px;
+  font-family: 'Poppins', sans-serif;
+  color: #000;
+}
+
+/* Heading */
+.trusted-brands h2 {
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+
+/* Description */
+.trusted-brands p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #333;
+  max-width: 850px;
+  margin: 0 auto 50px;
+}
+
+/* Logo Gallery */
+.brand-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 25px;
+  max-width: 1000px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+/* Logo Style */
+.brand-gallery img {
+  width: 100%;
+  max-width: 140px;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+  object-fit: contain;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover Effect */
+.brand-gallery img:hover {
+  transform: scale(1.07);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .trusted-brands {
+    padding: 60px 15px;
+  }
+
+  .trusted-brands h2 {
+    font-size: 1.5rem;
+  }
+
+  .brand-gallery {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+  }
+
+  .brand-gallery img {
+    max-width: 120px;
+  }
+}
+
+@keyframes fade {
+  from {opacity: 0.4;}
+  to {opacity: 1;}
+}
+
+/* Navigation Arrows */
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: auto;
+  padding: 16px;
+  color: white;
+  font-weight: bold;
+  font-size: 28px;
+  transition: 0.3s ease;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.next {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+.prev:hover, .next:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+.about-section {
+  text-align: center;
+  /* padding: 80px 20px; */
+  background-color: #fff;
+  color: #000;
+  font-family: 'Poppins', sans-serif;
+}
+
+.about-intro h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  padding-top: 80px;
+  margin-bottom: 10px;
+}
+
+.about-intro p {
+  font-size: 1rem;
+  color: #333;
+  max-width: 700px;
+  margin: 0 auto 60px;
+  line-height: 1.6;
+}
+
+/* Story Section */
+.about-story {
+  background-color: #000;
+  color: #fff;
+  padding: 60px 20px;
+}
+
+.about-story h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.about-story p {
+  font-size: 1rem;
+  line-height: 1.8;
+  max-width: 800px;
+  margin: 0 auto 30px;
+}
+
+/* Button */
+.btn-learn {
+  display: inline-block;
+  background-color: #fff;
+  color: #000;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 12px 28px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.btn-learn:hover {
+  background-color: #007bff;
+  color: #fff;
+}
+/* What We Do Section */
+.what-we-do {
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  background-color: #fff;
+  color: #000;
+  /* padding: 0 20px 80px; */
+  padding-bottom: 80px;
+}
+
+/* Header Bar */
+.section-header {
+  background-color: #5ca3c9; /* blue top bar */
+  padding: 25px 0;
+}
+
+.section-header h2 {
+  color: #fff;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.6rem;
+}
+
+/* Content */
+.section-content {
+  max-width: 800px;
+  margin: 50px auto 0;
+}
+
+.section-content h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.section-content p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #333;
+}
+/* Section base */
+.create-it-section {
+  background-color: #fff;
+  color: #000;
+  font-family: 'Poppins', sans-serif;
+  /* padding: 80px 20px; */
+  padding-bottom: 80px;
+  text-align: center;
+}
+
+/* Title */
+
+.create-it-title {
+    padding: 20px;
+     background-color:#000;
+  color: #fff;
+  font-style: italic;
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 60px;
+}
+
+/* Each step row */
+.create-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  max-width: 900px;
+  margin: 0 auto 50px;
+  text-align: left;
+}
+
+/* Image styling */
+.create-step img {
+  width: 230px;
+  height: auto;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* Text styling */
+.create-text h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.create-text p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #333;
+  max-width: 480px;
+}
+/* Section Wrapper */
+.custom-highlight {
+  background-color: #fff;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0 0 60px;
+}
+
+/* Blue Header Bar */
+.highlight-header {
+  background-color: #5ca3c9; /* matches your earlier blue tone */
+  padding: 25px 0;
+}
+
+.highlight-header h2 {
+  color: #fff;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+/* Image Styling */
+.highlight-image {
+  margin-top: 40px;
+}
+
+.highlight-image img {
+  max-width: 900px;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  display: block;
+  margin: 0 auto;
+}
+.trusted-brands {
+  background-color: #fff;
+  text-align: center;
+  /* padding: 80px 20px; */
+  padding-bottom: 80px;
+  font-family: 'Poppins', sans-serif;
+  color: #000;
+}
+
+/* Heading */
+.trusted-brands h2 {
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+
+/* Description */
+.trusted-brands p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #333;
+  max-width: 800px;
+  margin: 0 auto 40px;
+}
+
+/* Image */
+.brands-image img {
+  max-width: 1000px;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  display: block;
+  margin: 0 auto;
+}
+.footer {
+  background-color: #000;
+  color: #fff;
+  text-align: center;
+  padding: 50px 20px;
+  font-family: 'Poppins', sans-serif;
+}
+h1, h2, h3{
+ font-family: lora;
+}
+
+/* Name */
+.footer h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+/* Contact Row */
+.footer-contact {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 25px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact-item i {
+  font-size: 1rem;
+  color: #fff;
+}
+
+.contact-item a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+.contact-item a:hover {
+  color: #5ca3c9;
+}
+
+/* Tagline */
+.footer-tagline {
+  font-size: 0.95rem;
+  color: #e0e0e0;
+  font-style: italic;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .footer h2 {
+    font-size: 1.5rem;
+  }
+  .footer-contact {
+    gap: 15px;
+  }
+  .contact-item a {
+    font-size: 0.9rem;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .trusted-brands {
+    padding: 60px 15px;
+  }
+
+  .trusted-brands h2 {
+    font-size: 1.4rem;
+  }
+
+  .trusted-brands p {
+    font-size: 0.95rem;
+  }
+
+  .brands-image img {
+    max-width: 100%;
+  }
+}
+/* Section Container */
+.custom-gallery {
+  background-color: #fff;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  padding-bottom: 80px;
+}
+
+/* Blue Header */
+.gallery-header {
+  background-color: #5ca3c9; /* Same as your brand blue */
+  padding: 25px 0;
+  margin-bottom: 50px;
+}
+
+.gallery-header h2 {
+  color: #fff;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+/* Gallery Grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Image Styling */
+.gallery-grid img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover Effect */
+.gallery-grid img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .highlight-image img {
+    max-width: 100%;
+    padding: 0 10px;
+  }
+}
+
+/* Responsive for mobile */
+@media (max-width: 768px) {
+  .create-step {
+    flex-direction: column;
+    text-align: center;
+  }
+  .create-step img {
+    width: 80%;
+    max-width: 320px;
+  }
+  .create-text p {
+    max-width: 100%;
+  }
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .prev, .next {
+    font-size: 22px;
+    padding: 10px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <img src="./Assets/Logo_01.jpg" alt="Falcon Logo" class="logo">
+  </header>
+
+  <!-- Hero Section with Slider -->
+  <section class="hero-slider">
+    <div class="slides fade">
+      <img src="./Assets/1.png" alt="Banner 1">
+    </div>
+    <div class="slides fade">
+      <img src="./Assets/2.png" alt="Banner 2">
+    </div>
+    <div class="slides fade">
+      <img src="./Assets/3.png" alt="Banner 3">
+    </div>
+    <div class="slides fade">
+      <img src="./Assets/4.png" alt="Banner 4">
+    </div>
+
+    <!-- Arrows -->
+    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+  </section>
+<section class="about-section">
+  <div class="about-intro">
+    <h3>Redefining Bespoke Merchandise for the Trade</h3>
+    <p>
+      From custom creation to global delivery — Falćon brings brand stories to life
+      through exceptional, fully customised merchandise.
+    </p>
+  </div>
+
+  <div class="about-story">
+    <h2>OUR STORY</h2>
+    <p>
+      Born during the global pandemic, Falćon set out to bring expertise, creativity,
+      and reliability to the promotional merchandise industry. With over 20 years
+      of elite sports management experience, our founder transformed a passion
+      for performance and branding into a business built on craftsmanship,
+      innovation, and partnership.
+    </p>
+    <!-- <a href="https://bit.ly/3WMDGgl" class="btn-learn">Learn More About Falćon</a> -->
+  </div>
+</section>
+<section class="what-we-do">
+  <div class="section-header">
+    <h2>What We Do</h2>
+  </div>
+
+  <div class="section-content">
+    <h3>End-to-End Custom Merchandise Solutions</h3>
+    <p>
+      We provide a complete trade service from concept design and sourcing to 
+      manufacturing and delivery. Whether you need fully bespoke merchandise or 
+      premium off-the-shelf products, Falćon ensures every project meets the highest 
+      standards of quality and creativity.
+    </p>
+  </div>
+</section>
+<section class="create-it-section">
+  <h2 class="create-it-title">Here’s How We Create It</h2>
+
+  <div class="create-step">
+    <img src="./Assets/ca8220df1a6fba5e38fe8a4ed01ef5be.JPG" alt="Concept & Design">
+    <div class="create-text">
+      <h3>Step 1: Concept & Design</h3>
+      <p>
+        Every project begins with your vision. Our creative team develops bespoke concepts
+        that capture your brand’s identity, from detailed mockups to final approvals.
+      </p>
+    </div>
+  </div>
+
+  <div class="create-step">
+   
+    <div class="create-text">
+      <h3>Step 2: Production & Craftsmanship</h3>
+      <p>
+        Using premium materials and precise manufacturing, we produce high-quality
+        merchandised solutions crafted to reflect your brand’s character.
+      </p>
+    </div>
+    <img src="./Assets/Beanie Hats.jpg" alt="Production & Craftsmanship">
+  </div>
+
+  <div class="create-step">
+    <img src="./Assets/Slippers.JPG" alt="Branding & Finishing">
+    <div class="create-text">
+      <h3>Step 3: Branding & Finishing</h3>
+      <p>
+        Each product is branded, finished, and quality-checked to ensure consistency,
+        durability, and presentation that truly represents your brand.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="custom-gallery">
+  <div class="gallery-header">
+    <h2>Highlights From Our Custom Work</h2>
+  </div>
+
+  <div class="gallery-grid">
+    <img src="./Assets/Logos - Images/Merch/011 (1).jpg" alt="Custom Work 1">
+    <img src="./Assets/Logos - Images/Merch/015CE8E715C83ED159EE53351C746071.jpg" alt="Custom Work 2">
+    <img src="./Assets/Logos - Images/Merch/02.jpg" alt="Custom Work 3">
+    <img src="./Assets/Logos - Images/Merch/16f2b4f6-9603-4c78-9f35-631615ab4281.JPG" alt="Custom Work 4">
+    <img src="./Assets/Logos - Images/Merch/265373492CF97EDCC09B20D3187C89E0.jpg" alt="Custom Work 5">
+    <img src="./Assets/Logos - Images/Merch/36834bce0a8fcc5d11526e1459d4e6b8.JPG" alt="Custom Work 6">
+    <img src="./Assets/Logos - Images/Merch/4a94470e55365eec6bb0551178a9f8bb.png" alt="Custom Work 7">
+    <img src="./Assets/Logos - Images/Merch/4b713c190c479b9d2c9569960502d76f.png" alt="Custom Work 8">
+    <img src="./Assets/Logos - Images/Merch/67944d30aa8f66c2e880d94cdc4e31f7.png" alt="Custom Work 9">
+    <img src="./Assets/Logos - Images/Merch/7a6a6091-dc01-4921-ae36-245306054cb6 - Copy.JPG" alt="Custom Work 10">
+    <img src="./Assets/Logos - Images/Merch/A1F60A6EE525B644CEC2B929662AA1A7.jpg" alt="Custom Work 11">
+    <img src="./Assets/Logos - Images/Merch/ABI1109_03A_IS_Stella-Artois_Tennis-Platform_Racquet-Club_Court-Lines-Graphics-2 (1).png" alt="Custom Work 12">
+    <img src="./Assets/Logos - Images/Merch/b2f19ed2aa086044bd633656f83c5bca.png" alt="Custom Work 13">
+    <img src="./Assets/Logos - Images/Merch/Beanie Hats.jpg" alt="Custom Work 14">
+    <img src="./Assets/Logos - Images/Merch/ca8220df1a6fba5e38fe8a4ed01ef5be.JPG" alt="Custom Work 15">
+    <img src="./Assets/Logos - Images/Merch/Crewneck sweaters.JPG" alt="Custom Work 16">
+    <img src="./Assets/Logos - Images/Merch/D4BEBDCF9FCCBE893FCD68A063B84465 (1).jpg" alt="Custom Work 17">
+    <img src="./Assets/Logos - Images/Merch/e06f2c30a3f2949e0e6c4297ce64fb2f.png" alt="Custom Work 18">
+    <img src="./Assets/Logos - Images/Merch/F1015.jpeg" alt="Custom Work 19">
+    <img src="./Assets/Logos - Images/Merch/FA896EF1004015D0E23F2E147828131C (1).jpg" alt="Custom Work 20">
+  </div>
+</section>
+
+<section class="trusted-brands">
+  <h2 class="create-it-title">Trusted by Leading Brands</h2>
+  <p>
+    Through our trade partners, we are proud to collaborate with some of the most recognised names
+    across industries — from retail and technology to sports, education, and charity sectors —
+    consistently delivering value, reliability, and innovation.
+  </p>
+
+  <div class="brand-gallery">
+    <img src="./Assets/Logos - Images/a9464774add3784363c6fd5e188a9847.png" >
+    <img src="./Assets/Logos - Images/BloombergConnects_PrimaryLockup_Black (1) (1).png" >
+    <img src="./Assets/Logos - Images/BloombergConnects_SecondaryLockup_Black (1).png" >
+    <img src="./Assets/Logos - Images/buy_promo_products_logo_final (2) (1).jpg" >
+    <img src="./Assets/Logos - Images/CBS Vertical Logo .jpg" >
+    <img src="./Assets/Logos - Images/Cosmos Logo.png" >
+    <img src="./Assets/Logos - Images/CSG Products WORDS_Green Crest logo.jpg" >
+    <img src="./Assets/Logos - Images/Dowlis Logo.jpg" >
+    <img src="./Assets/Logos - Images/Fosters Logo.jpg" >
+    <img src="./Assets/Logos - Images/Hoopla Kids Logo (vector).png" >
+    <img src="./Assets/Logos - Images/Hoopla Logo (vector).png" >
+    <img src="./Assets/Logos - Images/HSBC.png" >
+    <img src="./Assets/Logos - Images/image001 (1) (1).jpg" >
+    <img src="./Assets/Logos - Images/image002 (5).png" >
+    <img src="./Assets/Logos - Images/image007 (1).png" >
+    <img src="./Assets/Logos - Images/JET2 Jersey Logo.jpg" >
+    <img src="./Assets/Logos - Images/JLL White and Red.png" >
+    <img src="./Assets/Logos - Images/LBA Logo_grey bg.png" >
+    <img src="./Assets/Logos - Images/Leapsome_Logo_ForDarkBg_420x94_L (1).png" >
+    <img src="./Assets/Logos - Images/Leapsome_Logo_ForLightBg_420x94_L.png" >
+  </div>
+</section>
+
+<footer class="footer">
+  <h2>ZIA ASHRAF</h2>
+
+  <div class="footer-contact">
+    <div class="contact-item">
+      <i class="fa fa-envelope"></i>
+      <a href="mailto:zia@falcongroupuk.com">zia@falcongroupuk.com</a>
+    </div>
+
+    <div class="contact-item">
+      <i class="fa fa-phone"></i>
+      <a href="tel:+447554607406">07554 607406</a>
+    </div>
+
+    <div class="contact-item">
+      <i class="fa fa-globe"></i>
+      <a href="#" target="_blank">falcongroupuk.com</a>
+    </div>
+  </div>
+
+  <p class="footer-tagline">
+    <em>Falćon – Built on craftsmanship, partnership, and integrity.</em>
+  </p>
+</footer>
+
+  <script>
+let slideIndex = 1;
+showSlides(slideIndex);
+
+function plusSlides(n) {
+  showSlides(slideIndex += n);
+}
+
+function showSlides(n) {
+  const slides = document.getElementsByClassName("slides");
+
+  if (n > slides.length) { slideIndex = 1; }
+  if (n < 1) { slideIndex = slides.length; }
+
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+
+  slides[slideIndex - 1].style.display = "block";
+}
+
+// Auto slide every 5 seconds
+setInterval(() => plusSlides(1), 5000);
+
+  </script>
+</body>
+</html>
